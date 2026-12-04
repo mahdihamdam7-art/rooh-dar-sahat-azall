@@ -1,7 +1,17 @@
-# Repository Upload Status
+# وضعیت مخزن و بستهٔ نسخهٔ 1.0.0
 
-The project archive is currently stored at the repository root as `rooh-dar-sahat-azall-upload-pack.zip`.
+تاریخ بررسی: 2026-12-05
 
-GitHub does not automatically extract ZIP archives into tracked folders. The archive must be unpacked locally and its contents committed as individual files to make the source tree browsable.
+## موارد ثبت‌شده در مخزن
+- README نسخهٔ مستقل 1.0.0
+- سند مادر محصول
+- مدل داده
+- سیاست معرفتی و ایمنی
+- گزارش وضعیت واقعی پیاده‌سازی
+- لینک سامانهٔ طراحی Figma
 
-This status file is a note only; it does not replace the master specification or the source project files.
+## بستهٔ اجرایی
+بستهٔ کامل 14 فایلی نسخهٔ 1.0.0 در تحویل همین گفت‌وگو قرار گرفته است. ZIP نهایی در حال حاضر به‌صورت فایل دانلودی ارائه شده و هنوز به‌صورت فایل‌های منفرد در ریشهٔ مخزن GitHub استخراج نشده است. فایل ZIP قدیمی `rooh-dar-sahat-azall-upload-pack.zip` موجود در مخزن، بستهٔ قبلی است و نباید با نسخهٔ 1.0.0 اشتباه گرفته شود.
+
+## انتشار
+پیکربندی Vercel و GitHub Pages داخل بستهٔ نسخهٔ 1.0.0 وجود دارد. برای فعال‌کردن GitHub Pages، منبع Pages باید یک‌بار در تنظیمات مخزن روی GitHub Actions قرار گیرد. انتشار زنده هنوز انجام و روی Safari آیفون تأیید نشده است.
