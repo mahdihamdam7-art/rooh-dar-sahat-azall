@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs><radialGradient id="bg"><stop offset="0" stop-color="#281b12"/><stop offset="1" stop-color="#090706"/></radialGradient><linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e0c29b"/><stop offset=".48" stop-color="#9b7048"/><stop offset="1" stop-color="#4b3020"/></linearGradient></defs>
+<rect width="512" height="512" rx="112" fill="url(#bg)"/>
+<rect x="34" y="34" width="444" height="444" rx="94" fill="none" stroke="url(#brass)" stroke-width="5"/>
+<rect x="49" y="49" width="414" height="414" rx="82" fill="none" stroke="#765236" stroke-width="2"/>
+<g fill="none" stroke="url(#brass)" stroke-width="4" stroke-linecap="round">
+<circle cx="256" cy="256" r="152"/><circle cx="256" cy="256" r="132" stroke-dasharray="3 13"/>
+<path d="M256 75l18 25-18 17-18-17zM256 395l18 25-18 17-18-17zM75 256l25-18 17 18-17 18zM395 256l25-18 17 18-17 18z"/>
+<path d="M142 142l20 4 4 20-20-4zM346 346l20 4 4 20-20-4zM370 142l-20 4-4 20 20-4zM166 346l-20 4-4 20 20-4z"/>
+</g>
+<text x="256" y="292" text-anchor="middle" font-family="serif" font-size="190" fill="url(#brass)">Ψ</text>
+</svg>

@@ -1,0 +1,51 @@
+[
+  {
+    "name": "Navigate a module and return to the gallery",
+    "sanity": true,
+    "viewport": "mobile",
+    "covers": ["module navigation", "return to home", "mobile navigation"],
+    "description": "Checks that a module opens and the home gallery remains reachable.",
+    "steps": ["Open the gallery", "Tap دانشگاه", "Tap بازگشت به تالار"],
+    "expected": "The University module opens and the gallery is reachable again."
+  },
+  {
+    "name": "Save and retain a journal entry",
+    "viewport": "mobile",
+    "covers": [
+      "journal entry creation",
+      "local storage persistence after reload"
+    ],
+    "description": "Checks that a journal note remains in the local workspace after refresh.",
+    "steps": ["Open دفتر اندیشه", "Add a titled note", "Reload the page"],
+    "expected": "The new note remains visible in دفتر اندیشه."
+  },
+  {
+    "name": "Reject an entry without a title",
+    "viewport": "desktop",
+    "covers": ["required title validation", "invalid entry guardrail"],
+    "description": "Checks that a blank title cannot create a workspace entry.",
+    "steps": [
+      "Open a module and choose افزودن",
+      "Leave title blank",
+      "Submit the form"
+    ],
+    "expected": "A validation notice appears and no empty entry is stored."
+  },
+  {
+    "name": "Generate and evaluate a fictional learning case",
+    "viewport": "desktop",
+    "covers": [
+      "AI fictional case generation",
+      "educational report submission",
+      "rubric feedback"
+    ],
+    "description": "Checks the educational case workflow from generation through structured feedback.",
+    "steps": [
+      "Open آزمایشگاه بالینی",
+      "Generate a case",
+      "Write a learning report",
+      "Submit for evaluation"
+    ],
+    "expected": "A fictional case and score, strengths, gaps, and next step appear."
+  }
+]
