@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "حیرتِ روح در ساحتِ ازل",
+  "short_name": "حیرتِ روح",
+  "description": "سفر به ژرفای درون",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./index.html#/welcome",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#090909",
+  "theme_color": "#090909",
+  "icons": [
+    {"src":"./assets/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}
