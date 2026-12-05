@@ -165,19 +165,10 @@ export function ModuleGrid() {
         const Icon = m.icon;
         return (
           <li key={m.to}>
-            <Link
-              to={m.to}
-              className="card flex flex-col items-center gap-2 p-3 text-center text-xs transition-colors"
-              style={{ borderColor: m.accent === "#292727" ? "#777777" : `${m.accent}66` }}
-            >
-              <span className="rounded-full p-2" style={{ backgroundColor: `${m.accent}20` }}>
-                <Icon
-                  className="size-5"
-                  strokeWidth={1.65}
-                  style={{ color: m.accent === "#292727" ? "#E9E4D9" : m.accent }}
-                />
-              </span>
-              <span className="line-clamp-1">{m.fa}</span>
+            <Link to={m.to} className="module-arch-card" aria-label={m.fa}>
+              <span className="module-arch-ornament" aria-hidden="true">✦</span>
+              <span className="module-arch-icon"><Icon className="size-9" strokeWidth={1.35} /></span>
+              <span className="module-arch-title">{m.fa}</span>
             </Link>
           </li>
         );
