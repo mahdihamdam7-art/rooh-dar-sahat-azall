@@ -6,7 +6,9 @@ import { pageHead } from "@/lib/head";
 export const Route = createFileRoute("/encyclopedia")({
   head: () => pageHead("دانشنامه", "دانشنامهٔ شخصی روان‌شناسی و علوم مرتبط با برچسب‌گذاری معرفتی."),
   component: () => (
-    <RecordModule
+    <div className="space-y-6">
+      <ModuleArtwork name="life" caption="دانشنامه · مرزهای زندگی و آگاهی" />
+      <RecordModule
       kind="entry"
       titleLabel="عنوان مدخل"
       bodyLabel="شرح مدخل"
@@ -21,7 +23,8 @@ export const Route = createFileRoute("/encyclopedia")({
         { key: "research", label: "پژوهش‌های مرتبط", type: "textarea" },
       ]}
       emptyText="مدخلی ثبت نشده. برای پیوند مدخل‌ها به هم از «نقشهٔ دانش» استفاده کنید."
-    />
+      />
+    </div>
   ),
 });
 
