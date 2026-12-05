@@ -58,9 +58,10 @@ export function AppShell({ children }: { children: ReactNode }) {
               <li key={m.to}>
                 <Link
                   to={m.to}
-                  className={`flex flex-col items-center gap-1 py-2.5 text-[0.7rem] transition-colors ${active ? "text-primary" : "text-muted-foreground"}`}
+                  style={active ? { color: m.accent } : undefined}
+                  className={`flex flex-col items-center gap-1 py-2.5 text-[0.7rem] transition-colors ${active ? "" : "text-muted-foreground"}`}
                 >
-                  <Icon className="size-5" strokeWidth={1.5} />
+                  <Icon className="size-5" strokeWidth={1.6} />
                   <span className="truncate">{l(m)}</span>
                 </Link>
               </li>
