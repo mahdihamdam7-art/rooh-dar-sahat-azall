@@ -1,5 +1,5 @@
 // The only service-worker registrar. Never registers in dev, iframes or Lovable previews.
-const SW_URL = "/sw.js";
+const SW_URL = `${import.meta.env.BASE_URL}sw.js`;
 
 function refused(): boolean {
   if (!import.meta.env.PROD) return true;
