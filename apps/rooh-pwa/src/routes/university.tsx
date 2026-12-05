@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { RecordModule } from "@/components/app/RecordModule";
+import { ModuleArtwork } from "@/components/app/ModuleArtwork";
 import { SimpleTabs } from "@/components/app/Tabs";
 import { pageHead, WEEKDAYS } from "@/lib/head";
 import { useRecords } from "@/lib/use-records";
@@ -20,6 +21,7 @@ function University() {
   const courses = (useRecords("course").list ?? []).filter((s) => !s.archived).map((s) => s.title);
   return (
     <div>
+      <ModuleArtwork name="earth" caption="دانشگاه · انسان و جهانِ آموختن" />
       <SimpleTabs
         value={tab}
         onChange={setTab}

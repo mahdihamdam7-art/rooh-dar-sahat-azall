@@ -1,5 +1,6 @@
 // Light UI preferences in localStorage (personal data stays in IndexedDB).
 import { useEffect, useState } from "react";
+import { SYMBOL_COLORS } from "./symbol-colors";
 
 export interface Settings {
   lang: "fa" | "en";
@@ -24,18 +25,38 @@ export const DEFAULT_SETTINGS: Settings = {
 const KEY = "heyrat-rooh-settings-v1";
 const bus = new EventTarget();
 
+export function normalizeSettings(raw: unknown): Settings {
+  const value =
+    raw && typeof raw === "object" ? (raw as Partial<Settings>) : ({} as Partial<Settings>);
+  const validFrame = value.frame === "rect" || value.frame === "none" ? value.frame : "arch";
+  return {
+    lang: value.lang === "en" ? "en" : "fa",
+    fontScale:
+      typeof value.fontScale === "number" && Number.isFinite(value.fontScale)
+        ? Math.min(1.25, Math.max(0.9, value.fontScale))
+        : DEFAULT_SETTINGS.fontScale,
+    bodyFont: value.bodyFont === "system" ? "system" : "vazirmatn",
+    density: value.density === "compact" ? "compact" : "comfortable",
+    reduceMotion: value.reduceMotion === true,
+    frame: validFrame,
+    accent:
+      typeof value.accent === "string" && Object.prototype.hasOwnProperty.call(ACCENTS, value.accent)
+        ? value.accent
+        : DEFAULT_SETTINGS.accent,
+    aiConsent: value.aiConsent === true,
+  };
+}
+
 export function loadSettings(): Settings {
   try {
     const raw = localStorage.getItem(KEY);
-    return raw
-      ? { ...DEFAULT_SETTINGS, ...(JSON.parse(raw) as Partial<Settings>) }
-      : DEFAULT_SETTINGS;
+    return raw ? normalizeSettings(JSON.parse(raw)) : DEFAULT_SETTINGS;
   } catch {
     return DEFAULT_SETTINGS;
   }
 }
 export function saveSettings(s: Settings) {
-  localStorage.setItem(KEY, JSON.stringify(s));
+  localStorage.setItem(KEY, JSON.stringify(normalizeSettings(s)));
   bus.dispatchEvent(new Event("change"));
 }
 export function useSettings(): [Settings, (patch: Partial<Settings>) => void] {
@@ -51,16 +72,5 @@ export function useSettings(): [Settings, (patch: Partial<Settings>) => void] {
 
 export const ACCENTS: Record<string, string> = {
   gold: "oklch(0.76 0.085 80)",
-  red: "oklch(0.6 0.13 28)",
-  blue: "oklch(0.62 0.09 250)",
-  black: "oklch(0.55 0.01 80)",
-  white: "oklch(0.93 0.015 85)",
-  purple: "oklch(0.6 0.1 305)",
-  yellow: "oklch(0.82 0.11 95)",
-  green: "oklch(0.64 0.09 150)",
-  orange: "oklch(0.7 0.12 55)",
-  pink: "oklch(0.74 0.08 355)",
-  gray: "oklch(0.68 0.01 80)",
-  brown: "oklch(0.58 0.07 55)",
-  turquoise: "oklch(0.7 0.08 195)",
+  ...Object.fromEntries(SYMBOL_COLORS.map((color) => [color.key, color.accent])),
 };

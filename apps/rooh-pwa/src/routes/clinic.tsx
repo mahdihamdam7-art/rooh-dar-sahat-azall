@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Section, Empty } from "@/components/app/ui";
+import { ModuleArtwork } from "@/components/app/ModuleArtwork";
 import { makeRecord, str } from "@/lib/schema";
 import { putRecord } from "@/lib/db";
 import { LEVELS, PASS_MARK, RUBRIC, scoreRubric, type CriterionKey } from "@/lib/rubric";
@@ -105,6 +106,7 @@ function Clinic() {
 
   return (
     <div className="space-y-6">
+      <ModuleArtwork name="shadows" caption="آزمایشگاه بالینی · مشاهده، پرسش و فهم" />
       <div className="card border-primary/40 p-4">
         <p className="font-display text-primary">آزمایشگاه یادگیری؛ نه ابزار تشخیص</p>
         <p className="mt-2 text-sm leading-7 text-muted-foreground">

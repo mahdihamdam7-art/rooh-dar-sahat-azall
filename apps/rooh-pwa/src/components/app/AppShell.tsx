@@ -3,6 +3,7 @@ import { Search, Settings as SettingsIcon } from "lucide-react";
 import { useEffect, type ReactNode } from "react";
 import { BOTTOM_NAV, MODULES } from "@/lib/modules";
 import { ACCENTS, useSettings } from "@/lib/settings";
+import { PoemPanel } from "@/components/app/PoemPanel";
 
 export function AppShell({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
@@ -46,6 +47,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         </div>
       </header>
       <main className="mx-auto max-w-3xl px-4 py-5">{children}</main>
+      <div className="mx-auto max-w-3xl px-4"><PoemPanel compact /></div>
       <nav
         aria-label="ناوبری اصلی"
         className="fixed inset-x-0 bottom-0 z-30 border-t border-border/70 bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md"
@@ -58,9 +60,10 @@ export function AppShell({ children }: { children: ReactNode }) {
               <li key={m.to}>
                 <Link
                   to={m.to}
-                  className={`flex flex-col items-center gap-1 py-2.5 text-[0.7rem] transition-colors ${active ? "text-primary" : "text-muted-foreground"}`}
+                  style={active ? { color: m.accent === "#292727" ? "#E9E4D9" : m.accent } : undefined}
+                  className={`flex flex-col items-center gap-1 py-2.5 text-[0.7rem] transition-colors ${active ? "" : "text-muted-foreground"}`}
                 >
-                  <Icon className="size-5" strokeWidth={1.5} />
+                  <Icon className="size-5" strokeWidth={1.6} />
                   <span className="truncate">{l(m)}</span>
                 </Link>
               </li>

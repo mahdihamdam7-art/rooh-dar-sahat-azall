@@ -1,12 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { RecordModule } from "@/components/app/RecordModule";
+import { ModuleArtwork } from "@/components/app/ModuleArtwork";
 import { faDate, pageHead } from "@/lib/head";
 import { str } from "@/lib/schema";
 
 export const Route = createFileRoute("/journal")({
   head: () => pageHead("دفتر اندیشه", "یادداشت آزاد، تأمل، رؤیا و ایده با تاریخ و برچسب."),
   component: () => (
-    <RecordModule
+    <div className="space-y-6">
+      <ModuleArtwork name="solitude" caption="دفتر اندیشه · خلوتی برای شنیدن خویشتن" />
+      <RecordModule
       kind="journal"
       titleLabel="عنوان"
       bodyLabel="متن"
@@ -29,6 +32,7 @@ export const Route = createFileRoute("/journal")({
         </p>
       )}
       emptyText="دفتر خالی است."
-    />
+      />
+    </div>
   ),
 });

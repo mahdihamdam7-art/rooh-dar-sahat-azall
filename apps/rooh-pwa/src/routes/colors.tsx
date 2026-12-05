@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { RecordModule } from "@/components/app/RecordModule";
 import { Section } from "@/components/app/ui";
+import { SYMBOL_COLORS } from "@/lib/symbol-colors";
 
 export const Route = createFileRoute("/colors")({
   head: () => ({
@@ -12,28 +13,13 @@ export const Route = createFileRoute("/colors")({
   component: Colors,
 });
 
-const palette = [
-  ["سرخ", "#9B443D"],
-  ["آبی", "#426A91"],
-  ["سیاه", "#292727"],
-  ["سفید", "#E9E4D9"],
-  ["بنفش", "#775A8C"],
-  ["زرد", "#D0A84D"],
-  ["سبز", "#547A60"],
-  ["نارنجی", "#BE7541"],
-  ["صورتی", "#C58B9D"],
-  ["خاکستری", "#777777"],
-  ["قهوه‌ای", "#765541"],
-  ["فیروزه‌ای", "#4D9691"],
-];
-
 function Colors() {
   return (
     <div className="space-y-6">
       <Section title="دوازده رنگ نمادین">
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-          {palette.map(([name, hex]) => (
-            <div className="card flex items-center gap-3 p-3" key={name}>
+          {SYMBOL_COLORS.map(({ key, label: name, hex }) => (
+            <div className="card flex items-center gap-3 p-3" key={key}>
               <span
                 className="size-9 shrink-0 rounded-full border border-border"
                 style={{ backgroundColor: hex }}

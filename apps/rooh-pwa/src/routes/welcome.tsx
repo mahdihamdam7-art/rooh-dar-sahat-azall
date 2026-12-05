@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArtFrame } from "@/components/app/ArtFrame";
+import { PoemPanel } from "@/components/app/PoemPanel";
 
 export const Route = createFileRoute("/welcome")({
   head: () => ({
@@ -33,6 +34,7 @@ function Welcome() {
           <span className="h-px w-12 bg-primary/40" />
         </div>
         <p className="font-display text-xl text-primary">سفر به ژرفای درون</p>
+        <PoemPanel />
         <Link
           to="/"
           className="mt-10 inline-flex items-center justify-center rounded-full border border-primary/70 px-10 py-3 font-display text-lg text-primary shadow-[var(--frame-glow)] transition-colors hover:bg-primary hover:text-primary-foreground"

@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { RecordModule } from "@/components/app/RecordModule";
+import { ModuleArtwork } from "@/components/app/ModuleArtwork";
 import { Section } from "@/components/app/ui";
 
 export const Route = createFileRoute("/circle")({
@@ -33,6 +34,7 @@ const lenses = [
 function Circle() {
   return (
     <div className="space-y-6">
+      <ModuleArtwork name="cosmic" caption="محفل اندیشه · گفت‌وگو با افق‌های فکری" />
       <Section title="لنزهای گفت‌وگو">
         <div className="grid gap-3">
           {lenses.map((person) => (

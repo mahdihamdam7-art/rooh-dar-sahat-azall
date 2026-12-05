@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Section } from "@/components/app/ui";
 import { buildBackup, parseBackup } from "@/lib/backup";
 import { clearAll, getAll, getAllMedia, putMany, putMedia } from "@/lib/db";
+import { loadSettings, saveSettings } from "@/lib/settings";
 import { useRecords } from "@/lib/use-records";
 
 export const Route = createFileRoute("/archive")({
@@ -44,7 +45,7 @@ function Archive() {
           dataUrl: await blobToDataUrl(item.blob),
         })),
       );
-      const backup = buildBackup(records, media);
+      const backup = buildBackup(records, media, loadSettings());
       const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const anchor = document.createElement("a");
@@ -83,6 +84,7 @@ function Archive() {
         const blob = await fetch(item.dataUrl).then((response) => response.blob());
         await putMedia({ key: item.key, name: item.name, type: item.type, blob });
       }
+      if (parsed.settings) saveSettings(parsed.settings);
       setMessage(
         parsed.records.length.toLocaleString("fa-IR") +
           " رکورد بررسی شد؛ " +

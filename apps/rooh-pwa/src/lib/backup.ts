@@ -1,5 +1,6 @@
 // Versioned JSON backup format with safe validation, plus legacy hezrat-workspace-v1 import.
 import { z } from "zod";
+import { loadSettings, normalizeSettings, type Settings } from "./settings";
 import {
   EPISTEMIC_LABELS,
   NEEDS_VERIFICATION,
@@ -23,6 +24,7 @@ export interface Backup {
   exportedAt: string;
   records: Rec[];
   media: MediaExport[];
+  settings: Settings;
 }
 
 const recSchema = z.object({
@@ -49,15 +51,22 @@ const backupSchema = z.object({
   exportedAt: z.string(),
   records: z.array(z.unknown()),
   media: z.array(z.unknown()).default([]),
+  settings: z.unknown().optional(),
 });
 
-export function buildBackup(records: Rec[], media: MediaExport[], now = new Date()): Backup {
+export function buildBackup(
+  records: Rec[],
+  media: MediaExport[],
+  settings: Settings = loadSettings(),
+  now = new Date(),
+): Backup {
   return {
     format: BACKUP_FORMAT,
     schemaVersion: SCHEMA_VERSION,
     exportedAt: now.toISOString(),
     records,
     media,
+    settings: normalizeSettings(settings),
   };
 }
 
@@ -71,6 +80,7 @@ export interface ParseResult {
   media: MediaExport[];
   skipped: number;
   legacy: boolean;
+  settings: Settings | null;
 }
 
 export function parseBackup(input: unknown): ParseResult {
@@ -93,7 +103,13 @@ export function parseBackup(input: unknown): ParseResult {
     if (m.success) media.push(m.data);
     else skipped++;
   }
-  return { records, media, skipped, legacy: false };
+  return {
+    records,
+    media,
+    skipped,
+    legacy: false,
+    settings: parsed.data.settings === undefined ? null : normalizeSettings(parsed.data.settings),
+  };
 }
 
 /** Legacy hezrat-workspace-v1: any arrays of objects become journal notes marked for verification. */
@@ -135,5 +151,5 @@ function parseLegacy(input: unknown): ParseResult | null {
       );
     }
   }
-  return { records, media: [], skipped, legacy: true };
+  return { records, media: [], skipped, legacy: true, settings: null };
 }
