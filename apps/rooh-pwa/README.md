@@ -1,12 +1,16 @@
 # حیرتِ روح در ساحتِ ازل — وب‌اپ PWA
 
-این پوشه snapshot متن‌محور پروژهٔ فعلی Lovable را نگه می‌دارد. نام فعلی پروژه در Lovable «ژرفای دانش» است؛ نام محصول در رابط «حیرتِ روح در ساحتِ ازل» باقی می‌ماند.
+این پوشه نسخهٔ یکپارچهٔ محلی پروژه را نگه می‌دارد. نام پروژه در Lovable «ژرفای دانش» بوده و نام محصول در رابط «حیرتِ روح در ساحتِ ازل» است.
 
-- [وضعیت واقعی و کمبودهای تأییدشده](./PROJECT_STATUS_FA.md)
+- [وضعیت فعلی و قابلیت‌ها](./PROJECT_STATUS_FA.md)
 - [تطبیق مدل‌های Base44 با دادهٔ محلی](./DATA_MODEL_ALIGNMENT_FA.md)
 - [وضعیت اتصال‌ها](./INTEGRATIONS_FA.md)
-- [گزارش دارایی‌های تصویری](./ASSET_GAP_FA.md)
-- پیش‌نمایش Lovable: https://id-preview--7e641154-8844-4faa-8d78-879c5cd80dcd.lovable.app
-- ویرایشگر Lovable: https://lovable.dev/projects/7e641154-8844-4faa-8d78-879c5cd80dcd
+- [دارایی‌های منتقل‌نشده](./ASSET_GAP_FA.md)
+- سورس در GitHub: https://github.com/mahdihamdam7-art/rooh-dar-sahat-azall/tree/integration/lovable-local-first-2026-12-05/apps/rooh-pwa
+- PR بازبینی: https://github.com/mahdihamdam7-art/rooh-dar-sahat-azall/pull/3
 
-**وضعیت:** snapshot کامل فایل‌های متنی ثبت شده، اما پروژه هنوز ناقص و منتشرنشده است. چند route placeholder هستند، فایل‌های باینری از snapshot متنی انتقال داده نشده‌اند و workspace Lovable در زمان ثبت اعتبار نداشت.
+## نکته دربارهٔ پیش‌نمایش
+پیش‌نمایش Lovable زیر هنوز نسخهٔ قبلی workspace را نشان می‌دهد و لزوماً routeهای تکمیل‌شده در شاخهٔ GitHub را در خود ندارد:
+https://id-preview--7e641154-8844-4faa-8d78-879c5cd80dcd.lovable.app
+
+این سورس build شده و CI آن موفق بوده، اما هنوز روی میزبان منتشر نشده است.
