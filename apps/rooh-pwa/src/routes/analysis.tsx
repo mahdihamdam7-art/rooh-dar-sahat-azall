@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Section } from "@/components/app/ui";
+import { ModuleArtwork } from "@/components/app/ModuleArtwork";
 import { SimpleTabs } from "@/components/app/Tabs";
 import { makeRecord } from "@/lib/schema";
 import { putRecord } from "@/lib/db";
@@ -103,6 +104,7 @@ function AnalysisLab() {
 
   return (
     <div className="space-y-6">
+      <ModuleArtwork name="duality" caption="آزمایشگاه تحلیل · دیدن رابطه‌ها و تفاوت‌ها" />
       <Section title="آزمایشگاه تحلیل مقدماتی">
         <p className="mb-4 text-sm leading-7 text-muted-foreground">
           داده‌ها فقط در همین صفحه محاسبه می‌شوند. ارقام فارسی و عربی پذیرفته‌اند؛ مقادیر را با فاصله،
