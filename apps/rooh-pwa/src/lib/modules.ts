@@ -1,5 +1,6 @@
 // Navigation registry: every major section has a distinct Lucide symbol and a matte semantic accent.
 import {
+  Activity,
   Archive,
   Brain,
   BookOpen,
@@ -40,6 +41,7 @@ export const MODULES: ModuleLink[] = [
   { to: "/encyclopedia", fa: "دانشنامه", en: "Encyclopedia", icon: Brain, accent: accent("purple") },
   { to: "/library", fa: "کتابخانه", en: "Library", icon: Library, accent: accent("brown") },
   { to: "/research", fa: "پژوهشگاه", en: "Research", icon: Microscope, accent: accent("turquoise") },
+  { to: "/analysis", fa: "آزمایشگاه تحلیل", en: "Analysis lab", icon: Activity, accent: gold },
   { to: "/journal", fa: "دفتر اندیشه", en: "Journal", icon: NotebookPen, accent: accent("pink") },
   { to: "/circle", fa: "محفل اندیشه", en: "Thought circle", icon: MessagesSquare, accent: accent("orange") },
   { to: "/clinic", fa: "آزمایشگاه بالینی", en: "Clinical lab", icon: Stethoscope, accent: accent("red") },
