@@ -1,15 +1,15 @@
 import type { CSSProperties } from "react";
 
 const ART: Record<string, { src: string; alt: string; position?: string }> = {
-  cosmic: { src: "artwork/cosmic-seeker.jpg", alt: "جوینده‌ای در گسترهٔ کیهانی" },
-  solitude: { src: "artwork/veiled-solitude.jpg", alt: "خلوت و تنهایی" },
-  shadows: { src: "artwork/meeting-of-shadows.jpg", alt: "دیدار دو سایه" },
-  galaxy: { src: "artwork/galaxy-within.jpg", alt: "کهکشان درون" },
-  pilgrim: { src: "artwork/pilgrim-before-the-unknown.jpg", alt: "زائر پیش ناشناخته" },
-  piano: { src: "artwork/piano-in-the-mist.jpg", alt: "پیانو در مه" },
-  earth: { src: "artwork/earth-and-human-burden.jpg", alt: "زمین و بار انسان" },
-  duality: { src: "artwork/dual-nature.jpg", alt: "دوگانگی انسان" },
-  life: { src: "artwork/life-and-death.jpg", alt: "زندگی و مرگ" },
+  cosmic: { src: "/cosmic-seeker.jpg", alt: "جوینده‌ای در گسترهٔ کیهانی" },
+  solitude: { src: "/veiled-solitude.jpg", alt: "خلوت و تنهایی" },
+  shadows: { src: "/meeting-of-shadows.jpg", alt: "دیدار دو سایه" },
+  galaxy: { src: "/galaxy-within.jpg", alt: "کهکشان درون" },
+  pilgrim: { src: "/pilgrim-before-the-unknown.jpg", alt: "زائر پیش ناشناخته" },
+  piano: { src: "/piano-in-the-mist.jpg", alt: "پیانو در مه" },
+  earth: { src: "/earth-and-human-burden.jpg", alt: "زمین و بار انسان" },
+  duality: { src: "/dual-nature.jpg", alt: "دوگانگی انسان" },
+  life: { src: "/life-and-death.jpg", alt: "زندگی و مرگ" },
 };
 
 export function ModuleArtwork({ name, caption }: { name: keyof typeof ART; caption?: string }) {
