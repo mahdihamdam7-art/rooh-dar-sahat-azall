@@ -1,24 +1,38 @@
 import { POEMS } from "@/lib/poems";
 
-/** A quiet, fixed selection of well-known Persian couplets; never randomized. */
+/** A fixed, readable poetry selection; verses never rotate or randomize. */
 export function PoemPanel({ compact = false }: { compact?: boolean }) {
   return (
-    <aside
+    <section
       dir="rtl"
-      aria-label="گزیدهٔ شعر فارسی"
-      className={`mx-auto w-full max-w-2xl border-y border-primary/20 text-center ${compact ? "py-3" : "my-7 py-4"}`}
+      aria-label="گزیدهٔ ثابت شعر فارسی"
+      className={`mx-auto w-full max-w-2xl ${compact ? "my-4" : "my-7"}`}
     >
-      <p className="font-display text-sm leading-8 text-parchment sm:text-base">
-        «{POEMS[0].verse}»
-      </p>
-      <p className="mt-1 text-[0.7rem] text-primary/80">— {POEMS[0].poet}</p>
-      <div className="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-2 text-[0.68rem] text-muted-foreground">
-        {POEMS.slice(1).map((poem) => (
-          <span key={poem.poet + poem.verse}>
-            {poem.poet}: {poem.verse}
-          </span>
+      <div className="mb-3 flex items-center justify-center gap-3">
+        <span className="h-px w-8 bg-primary/50" />
+        <h2 className="font-display text-sm font-semibold tracking-wide text-primary sm:text-base">
+          گزیده‌ای از سخن شاعران
+        </h2>
+        <span className="h-px w-8 bg-primary/50" />
+      </div>
+      <div className="grid gap-3">
+        {POEMS.map((poem) => (
+          <article
+            key={poem.poet + poem.verse}
+            className="rounded-xl border border-primary/25 bg-card/80 px-4 py-3 text-center shadow-sm"
+          >
+            <p className="font-display text-sm leading-8 text-foreground sm:text-base sm:leading-9">
+              {poem.verse.split(" / ").map((hemistich, index) => (
+                <span key={hemistich}>
+                  {index > 0 && <br />}
+                  {hemistich}
+                </span>
+              ))}
+            </p>
+            <p className="mt-2 text-xs font-medium text-primary">— {poem.poet}</p>
+          </article>
         ))}
       </div>
-    </aside>
+    </section>
   );
 }
