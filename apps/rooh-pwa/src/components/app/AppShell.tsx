@@ -3,6 +3,7 @@ import { Search, Settings as SettingsIcon } from "lucide-react";
 import { useEffect, type ReactNode } from "react";
 import { BOTTOM_NAV, MODULES } from "@/lib/modules";
 import { ACCENTS, useSettings } from "@/lib/settings";
+import { PoemPanel } from "@/components/app/PoemPanel";
 
 export function AppShell({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
@@ -46,6 +47,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         </div>
       </header>
       <main className="mx-auto max-w-3xl px-4 py-5">{children}</main>
+      <div className="mx-auto max-w-3xl px-4"><PoemPanel compact /></div>
       <nav
         aria-label="ناوبری اصلی"
         className="fixed inset-x-0 bottom-0 z-30 border-t border-border/70 bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md"
