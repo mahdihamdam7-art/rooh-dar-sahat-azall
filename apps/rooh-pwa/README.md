@@ -10,6 +10,7 @@
 - PR بازبینی: https://github.com/mahdihamdam7-art/rooh-dar-sahat-azall/pull/3
 
 ## نکته دربارهٔ پیش‌نمایش
+
 پیش‌نمایش Lovable زیر هنوز نسخهٔ قبلی workspace را نشان می‌دهد و لزوماً routeهای تکمیل‌شده در شاخهٔ GitHub را در خود ندارد:
 https://id-preview--7e641154-8844-4faa-8d78-879c5cd80dcd.lovable.app
 

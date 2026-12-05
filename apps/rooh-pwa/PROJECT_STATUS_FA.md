@@ -5,6 +5,7 @@
 PR: https://github.com/mahdihamdam7-art/rooh-dar-sahat-azall/pull/3
 
 ## قابلیت‌های پیاده‌سازی‌شده در سورس
+
 - هستهٔ React + TypeScript + TanStack Start و طراحی فارسی RTL با پوستهٔ ذغالی/طلایی
 - ذخیره‌سازی محلی رکوردها و رسانه‌ها با IndexedDB؛ تنظیمات نمایشی در localStorage
 - دانشگاه: نیم‌سال، درس، کد، گروه، برنامه، تکلیف و آزمون
@@ -23,6 +24,7 @@ PR: https://github.com/mahdihamdam7-art/rooh-dar-sahat-azall/pull/3
 - رجیستری ۱۲ رنگ و امکان ثبت تفسیر شخصی/منبع
 
 ## محدودیت‌های عملکردی شناخته‌شده
+
 - کلاس هوشمند: استخراج متن PDF متنی دارد؛ OCR برای PDFهای اسکن‌شده و خلاصه‌سازی/آزمون‌سازی خودکار AI هنوز ندارند.
 - آزمایشگاه بالینی: پرونده‌های نمونه ثابت‌اند و امتیازدهی خودارزیابی است؛ تولید پرونده توسط مدل AI هنوز متصل نیست. این بخش ابزار تشخیص/درمان نیست.
 - تقویم: داده‌های دانشگاهی محلی را نشان می‌دهد؛ OAuth و همگام‌سازی واقعی Google Calendar هنوز پیاده نشده است.
@@ -34,7 +36,9 @@ PR: https://github.com/mahdihamdam7-art/rooh-dar-sahat-azall/pull/3
 - آزمون build و test در CI موفق است، اما آزمون دستی Safari روی آیفون و بررسی نصب PWA هنوز انجام نشده است.
 
 ## راستی‌آزمایی CI
+
 اجرای GitHub Actions شمارهٔ ۸ در تاریخ 2026-12-05 موفق شد:
+
 - bun install --frozen-lockfile
 - bun run format
 - bun run lint
@@ -44,6 +48,7 @@ PR: https://github.com/mahdihamdam7-art/rooh-dar-sahat-azall/pull/3
 لینک اجرا: https://github.com/mahdihamdam7-art/rooh-dar-sahat-azall/actions/runs/47452000035
 
 ## وضعیت Lovable / Base44
+
 - پروژهٔ Lovable فعلی «ژرفای دانش» در workspace با وضعیت out_of_credits متوقف مانده است. درخواست تکمیل توسط سازنده پذیرفته نشد. سورس جدید از راه GitHub در این شاخه ثبت شده و هنوز به ویرایشگر Lovable sync نشده است.
 - دو اپ Base44 در بررسی قبلی build error داشتند؛ sandbox editing نیازمند پلن Builder بود. مدل‌هایشان فقط به‌عنوان الگوی داده استفاده شده‌اند.
 - هیچ هزینه‌ای پرداخت نشده، هیچ انتشار عمومی انجام نشده و شاخهٔ main دست‌نخورده است.
