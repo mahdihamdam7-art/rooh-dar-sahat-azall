@@ -35,8 +35,17 @@ jobs:
       - name: Build and prerender
         working-directory: apps/rooh-pwa
         run: bun run build
+      - name: Copy PWA service worker into Pages output
+        working-directory: apps/rooh-pwa
+        run: |
+          test -s dist/client/sw.js
+          mkdir -p .output/public
+          cp -f dist/client/sw.js .output/public/sw.js
+          cp -f dist/client/workbox-*.js .output/public/
       - name: Verify static output
-        run: test -s apps/rooh-pwa/.output/public/index.html
+        run: |
+          test -s apps/rooh-pwa/.output/public/index.html
+          test -s apps/rooh-pwa/.output/public/sw.js
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload site
