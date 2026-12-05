@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { RecordModule } from "@/components/app/RecordModule";
+import { ModuleArtwork } from "@/components/app/ModuleArtwork";
 import { Empty, Section } from "@/components/app/ui";
 import { SYMBOL_COLORS } from "@/lib/symbol-colors";
 import { str } from "@/lib/schema";
@@ -74,6 +75,7 @@ function KnowledgeMap() {
 
   return (
     <div className="space-y-6">
+      <ModuleArtwork name="galaxy" caption="نقشهٔ دانش · پیوندهای پنهان میان مفاهیم" />
       <Section title="نمای گرافیکی دانش">
         <p className="mb-3 text-sm leading-7 text-muted-foreground">
           گره‌ها را انتخاب کن تا شرحشان را ببینی. برای نمایش پیوند، نام گره مبدأ و مقصد باید دقیقاً
