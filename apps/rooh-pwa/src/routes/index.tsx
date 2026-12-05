@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo } from "react";
 import { Section, Empty } from "@/components/app/ui";
+import { ModuleArtwork } from "@/components/app/ModuleArtwork";
 import { getSrs } from "@/lib/flashcards";
 import { faDate, pageHead } from "@/lib/head";
 import { MODULES } from "@/lib/modules";
@@ -51,6 +52,7 @@ function Dashboard() {
 
   return (
     <div>
+      <ModuleArtwork name="cosmic" caption="محفل اندیشه · جست‌وجوی معنا در پهنهٔ شناخت" />
       <div className="mb-6 grid grid-cols-3 gap-2">
         <Stat label="مرور موعددار" value={due} to="/classroom" />
         <Stat
