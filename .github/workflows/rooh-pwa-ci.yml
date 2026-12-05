@@ -11,7 +11,7 @@ on:
       - 'apps/rooh-pwa/**'
       - '.github/workflows/rooh-pwa-ci.yml'
 permissions:
-  contents: read
+  contents: write
 jobs:
   verify:
     runs-on: ubuntu-latest
@@ -24,6 +24,19 @@ jobs:
         with:
           bun-version: latest
       - run: bun install --frozen-lockfile
+      - name: Apply project formatting
+        run: bun run format
+      - run: bun run lint
       - run: bun run test
       - run: bun run build
-      - run: bun run lint
+      - name: Commit formatting changes to integration branch
+        if: github.event_name == 'push' && github.ref_name == 'integration/lovable-local-first-2026-12-05'
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          if ! git diff --quiet -- apps/rooh-pwa; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add apps/rooh-pwa
+            git commit -m "Format Lovable PWA source"
+            git push origin HEAD:$GITHUB_REF_NAME
+          fi
