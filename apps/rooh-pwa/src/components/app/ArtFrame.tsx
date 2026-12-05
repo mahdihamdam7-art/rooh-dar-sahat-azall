@@ -48,10 +48,34 @@ export function ArtFrame() {
         <div className={`absolute inset-1.5 border border-bronze/50 ${shape}`} />
       )}
       <div className={`relative h-full w-full overflow-hidden bg-card ${shape}`}>
-        <img src={url ?? DEFAULT_ART} alt="تصویر سماع؛ آغاز سفر به ژرفای درون" className="h-full w-full object-cover" fetchPriority="high" />
+        <img
+          src={url ?? DEFAULT_ART}
+          alt="تصویر سماع؛ آغاز سفر به ژرفای درون"
+          className="h-full w-full object-cover"
+          fetchPriority="high"
+        />
       </div>
-      <button type="button" aria-label="جایگزینی تصویر خوشامدگویی" onClick={() => input.current?.click()} className="absolute bottom-3 left-3 rounded-full border border-border bg-background/90 p-2 text-muted-foreground"><ImagePlus className="size-4" /></button>
-      {url && <button type="button" aria-label="بازگشت به تصویر اصلی" onClick={async () => { await deleteMedia(WELCOME_ART_KEY); await load(); }} className="absolute -top-1 left-1 rounded-full border border-border bg-background/90 p-1.5 text-muted-foreground"><X className="size-3.5" /></button>}
+      <button
+        type="button"
+        aria-label="جایگزینی تصویر خوشامدگویی"
+        onClick={() => input.current?.click()}
+        className="absolute bottom-3 left-3 rounded-full border border-border bg-background/90 p-2 text-muted-foreground"
+      >
+        <ImagePlus className="size-4" />
+      </button>
+      {url && (
+        <button
+          type="button"
+          aria-label="بازگشت به تصویر اصلی"
+          onClick={async () => {
+            await deleteMedia(WELCOME_ART_KEY);
+            await load();
+          }}
+          className="absolute -top-1 left-1 rounded-full border border-border bg-background/90 p-1.5 text-muted-foreground"
+        >
+          <X className="size-3.5" />
+        </button>
+      )}
       <input
         ref={input}
         type="file"

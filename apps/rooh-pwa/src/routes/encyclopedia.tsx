@@ -9,20 +9,20 @@ export const Route = createFileRoute("/encyclopedia")({
     <div className="space-y-6">
       <ModuleArtwork name="life" caption="دانشنامه · مرزهای زندگی و آگاهی" />
       <RecordModule
-      kind="entry"
-      titleLabel="عنوان مدخل"
-      bodyLabel="شرح مدخل"
-      addText="مدخل"
-      filterKey="category"
-      fields={[
-        { key: "category", label: "دسته", type: "select", options: CATEGORIES },
-        { key: "en", label: "معادل انگلیسی", dir: "ltr" },
-        { key: "evidence", label: "شواهد (فقط آنچه منبع دارد)", type: "textarea" },
-        { key: "interpretation", label: "تفسیر و دیدگاه (جدا از شواهد)", type: "textarea" },
-        { key: "sources", label: "منابع مرتبط از کتابخانه (عنوان)", type: "textarea" },
-        { key: "research", label: "پژوهش‌های مرتبط", type: "textarea" },
-      ]}
-      emptyText="مدخلی ثبت نشده. برای پیوند مدخل‌ها به هم از «نقشهٔ دانش» استفاده کنید."
+        kind="entry"
+        titleLabel="عنوان مدخل"
+        bodyLabel="شرح مدخل"
+        addText="مدخل"
+        filterKey="category"
+        fields={[
+          { key: "category", label: "دسته", type: "select", options: CATEGORIES },
+          { key: "en", label: "معادل انگلیسی", dir: "ltr" },
+          { key: "evidence", label: "شواهد (فقط آنچه منبع دارد)", type: "textarea" },
+          { key: "interpretation", label: "تفسیر و دیدگاه (جدا از شواهد)", type: "textarea" },
+          { key: "sources", label: "منابع مرتبط از کتابخانه (عنوان)", type: "textarea" },
+          { key: "research", label: "پژوهش‌های مرتبط", type: "textarea" },
+        ]}
+        emptyText="مدخلی ثبت نشده. برای پیوند مدخل‌ها به هم از «نقشهٔ دانش» استفاده کنید."
       />
     </div>
   ),

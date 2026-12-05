@@ -47,7 +47,9 @@ export function AppShell({ children }: { children: ReactNode }) {
         </div>
       </header>
       <main className="mx-auto max-w-3xl px-4 py-5">{children}</main>
-      <div className="mx-auto max-w-3xl px-4"><PoemPanel compact /></div>
+      <div className="mx-auto max-w-3xl px-4">
+        <PoemPanel compact />
+      </div>
       <nav
         aria-label="ناوبری اصلی"
         className="fixed inset-x-0 bottom-0 z-30 border-t border-border/70 bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md"
@@ -60,7 +62,9 @@ export function AppShell({ children }: { children: ReactNode }) {
               <li key={m.to}>
                 <Link
                   to={m.to}
-                  style={active ? { color: m.accent === "#292727" ? "#E9E4D9" : m.accent } : undefined}
+                  style={
+                    active ? { color: m.accent === "#292727" ? "#E9E4D9" : m.accent } : undefined
+                  }
                   className={`flex flex-col items-center gap-1 py-2.5 text-[0.7rem] transition-colors ${active ? "" : "text-muted-foreground"}`}
                 >
                   <Icon className="size-5" strokeWidth={1.6} />

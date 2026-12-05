@@ -59,7 +59,9 @@ function Classroom() {
       .then((media) => {
         if (!active) return;
         if (!media) {
-          setPdfError("فایل اصلی در ذخیره‌سازی محلی پیدا نشد؛ متن استخراج‌شده همچنان در دسترس است.");
+          setPdfError(
+            "فایل اصلی در ذخیره‌سازی محلی پیدا نشد؛ متن استخراج‌شده همچنان در دسترس است.",
+          );
           return;
         }
         objectUrl = URL.createObjectURL(media.blob);
@@ -200,12 +202,7 @@ function Classroom() {
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="font-display text-primary">{selectedSource.title}</h3>
               {pdfUrl && (
-                <a
-                  className="text-xs underline"
-                  href={pdfUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                >
+                <a className="text-xs underline" href={pdfUrl} target="_blank" rel="noreferrer">
                   بازکردن PDF اصلی
                 </a>
               )}

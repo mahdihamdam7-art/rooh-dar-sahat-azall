@@ -5,7 +5,10 @@ export function parseNumericSeries(input: string): number[] {
   const normalized = input
     .replace(/[۰-۹]/g, (digit) => String(PERSIAN_DIGITS.indexOf(digit)))
     .replace(/[٠-٩]/g, (digit) => String(ARABIC_DIGITS.indexOf(digit)));
-  const tokens = normalized.trim().split(/[\s,،;؛]+/).filter(Boolean);
+  const tokens = normalized
+    .trim()
+    .split(/[\s,،;؛]+/)
+    .filter(Boolean);
   if (!tokens.length) throw new Error("حداقل یک عدد وارد کن.");
   const values = tokens.map(Number);
   if (values.some((value) => !Number.isFinite(value))) {
@@ -32,13 +35,9 @@ export function describeSeries(values: number[]): DescriptiveStats {
   const mean = values.reduce((sum, value) => sum + value, 0) / n;
   const middle = Math.floor(n / 2);
   const median =
-    n % 2 === 0
-      ? ((sorted[middle - 1] ?? 0) + (sorted[middle] ?? 0)) / 2
-      : (sorted[middle] ?? 0);
+    n % 2 === 0 ? ((sorted[middle - 1] ?? 0) + (sorted[middle] ?? 0)) / 2 : (sorted[middle] ?? 0);
   const sampleVariance =
-    n > 1
-      ? values.reduce((sum, value) => sum + (value - mean) ** 2, 0) / (n - 1)
-      : null;
+    n > 1 ? values.reduce((sum, value) => sum + (value - mean) ** 2, 0) / (n - 1) : null;
   return {
     n,
     mean,

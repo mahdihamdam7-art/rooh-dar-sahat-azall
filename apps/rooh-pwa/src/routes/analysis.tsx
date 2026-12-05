@@ -24,8 +24,7 @@ export const Route = createFileRoute("/analysis")({
 
 type Mode = "descriptive" | "correlation";
 type AnalysisResult =
-  | { mode: "descriptive"; stats: DescriptiveStats }
-  | { mode: "correlation"; n: number; r: number };
+  { mode: "descriptive"; stats: DescriptiveStats } | { mode: "correlation"; n: number; r: number };
 
 function formatNumber(value: number | null) {
   return value === null
@@ -107,8 +106,8 @@ function AnalysisLab() {
       <ModuleArtwork name="duality" caption="آزمایشگاه تحلیل · دیدن رابطه‌ها و تفاوت‌ها" />
       <Section title="آزمایشگاه تحلیل مقدماتی">
         <p className="mb-4 text-sm leading-7 text-muted-foreground">
-          داده‌ها فقط در همین صفحه محاسبه می‌شوند. ارقام فارسی و عربی پذیرفته‌اند؛ مقادیر را با فاصله،
-          ویرگول یا نقطه‌ویرگول جدا کن.
+          داده‌ها فقط در همین صفحه محاسبه می‌شوند. ارقام فارسی و عربی پذیرفته‌اند؛ مقادیر را با
+          فاصله، ویرگول یا نقطه‌ویرگول جدا کن.
         </p>
         <SimpleTabs
           value={mode}
@@ -198,7 +197,11 @@ function AnalysisLab() {
                 </p>
               </>
             )}
-            <button className="btn-secondary w-full" type="button" onClick={() => void saveAnalysis()}>
+            <button
+              className="btn-secondary w-full"
+              type="button"
+              onClick={() => void saveAnalysis()}
+            >
               ذخیرهٔ گزارش در یادداشت‌های کلاس
             </button>
           </div>
@@ -210,7 +213,8 @@ function AnalysisLab() {
         <p className="mt-2 text-sm leading-8 text-muted-foreground">
           این ابزار برای آموزش و بررسی اولیه است، نه جایگزین نرم‌افزارهای آماری یا بررسی مفروضه‌ها.
           همبستگی پیرسون فقط رابطهٔ خطی را خلاصه می‌کند و به‌تنهایی رابطهٔ علّی را اثبات نمی‌کند.
-          پیش از گزارش پژوهشی، داده‌های پرت، حجم نمونه، نوع مقیاس و مفروضه‌های آزمون را جداگانه بررسی کن.
+          پیش از گزارش پژوهشی، داده‌های پرت، حجم نمونه، نوع مقیاس و مفروضه‌های آزمون را جداگانه
+          بررسی کن.
         </p>
       </div>
     </div>

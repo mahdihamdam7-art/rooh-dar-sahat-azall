@@ -19,7 +19,10 @@ function More() {
               className="card flex items-center gap-3 p-4"
               style={{ borderColor: m.accent === "#292727" ? "#777777" : m.accent + "66" }}
             >
-              <span className="shrink-0 rounded-full p-2" style={{ backgroundColor: m.accent + "20" }}>
+              <span
+                className="shrink-0 rounded-full p-2"
+                style={{ backgroundColor: m.accent + "20" }}
+              >
                 <Icon
                   className="size-5"
                   strokeWidth={1.65}

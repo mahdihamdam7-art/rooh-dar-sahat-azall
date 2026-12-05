@@ -40,7 +40,8 @@ export function normalizeSettings(raw: unknown): Settings {
     reduceMotion: value.reduceMotion === true,
     frame: validFrame,
     accent:
-      typeof value.accent === "string" && Object.prototype.hasOwnProperty.call(ACCENTS, value.accent)
+      typeof value.accent === "string" &&
+      Object.prototype.hasOwnProperty.call(ACCENTS, value.accent)
         ? value.accent
         : DEFAULT_SETTINGS.accent,
     aiConsent: value.aiConsent === true,

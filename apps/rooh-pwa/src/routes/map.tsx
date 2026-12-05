@@ -45,9 +45,7 @@ function KnowledgeMap() {
     const visibleNodes = activeNodes.slice(0, 12);
     const points: GraphPoint[] = visibleNodes.map((node, index) => {
       const angle =
-        visibleNodes.length === 1
-          ? 0
-          : -Math.PI / 2 + (index * Math.PI * 2) / visibleNodes.length;
+        visibleNodes.length === 1 ? 0 : -Math.PI / 2 + (index * Math.PI * 2) / visibleNodes.length;
       const title = node.title || "بی‌عنوان";
       return {
         id: node.id,
@@ -241,9 +239,7 @@ function KnowledgeMap() {
               <li className="card p-3" key={link.id}>
                 <p className="font-display">
                   {str(link, "from") || "گره مبدأ نامشخص"}{" "}
-                  <span className="text-primary">
-                    ← {str(link, "relation") || "مرتبط با"} →
-                  </span>{" "}
+                  <span className="text-primary">← {str(link, "relation") || "مرتبط با"} →</span>{" "}
                   {str(link, "to") || "گره مقصد نامشخص"}
                 </p>
                 {link.body && <p className="mt-1 text-xs text-muted-foreground">{link.body}</p>}

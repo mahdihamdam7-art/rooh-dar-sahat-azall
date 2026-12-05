@@ -16,9 +16,23 @@ export function ModuleArtwork({ name, caption }: { name: keyof typeof ART; capti
   const art = ART[name];
   return (
     <figure className="relative mb-6 overflow-hidden rounded-xl border border-primary/25 bg-card shadow-[var(--frame-glow)]">
-      <img src={art.src} alt={art.alt} loading="lazy" decoding="async" className="h-40 w-full object-cover sm:h-52" style={{ objectPosition: art.position ?? "center" } as CSSProperties} />
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent" />
-      {caption && <figcaption className="absolute inset-x-0 bottom-0 px-4 pb-3 font-display text-sm text-parchment">{caption}</figcaption>}
+      <img
+        src={art.src}
+        alt={art.alt}
+        loading="lazy"
+        decoding="async"
+        className="h-40 w-full object-cover sm:h-52"
+        style={{ objectPosition: art.position ?? "center" } as CSSProperties}
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent"
+      />
+      {caption && (
+        <figcaption className="absolute inset-x-0 bottom-0 px-4 pb-3 font-display text-sm text-parchment">
+          {caption}
+        </figcaption>
+      )}
     </figure>
   );
 }
