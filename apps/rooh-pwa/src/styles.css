@@ -215,3 +215,19 @@ html[data-density="compact"] .card {
     background-color: var(--muted);
   }
 }
+
+
+/* Antique bronze architectural icon plaques inspired by the supplied reference. */
+.module-arch-card{position:relative;display:flex;min-height:142px;flex-direction:column;align-items:center;justify-content:center;gap:.65rem;overflow:hidden;padding:1.05rem .45rem .8rem;border:1px solid color-mix(in oklab,var(--bronze) 82%,#21160f);border-radius:3.4rem 3.4rem .7rem .7rem;background:radial-gradient(ellipse at 50% 24%,color-mix(in oklab,var(--bronze) 13%,transparent),transparent 58%),linear-gradient(145deg,#1b1714,#0d0b0a 70%);color:#d7bd98;box-shadow:inset 0 0 0 3px #100d0b,inset 0 0 0 4px color-mix(in oklab,var(--bronze) 32%,transparent),0 5px 16px #0008;text-align:center;transition:border-color 180ms ease,transform 180ms ease}
+.module-arch-card:before{position:absolute;inset:5px;border:1px solid color-mix(in oklab,var(--bronze) 34%,transparent);border-radius:3.1rem 3.1rem .45rem .45rem;content:"";pointer-events:none}
+.module-arch-card:active{transform:scale(.975)}
+.module-arch-ornament{position:absolute;top:.45rem;color:#b18b5d;font-size:.7rem}
+.module-arch-icon{display:grid;width:3.5rem;height:3.5rem;place-items:center;color:#c9a77d;filter:drop-shadow(0 2px 3px #000)}
+.module-arch-title{z-index:1;max-width:100%;color:#e0c8a8;font-family:var(--font-display);font-size:.78rem;line-height:1.5}
+.poem-plaque{position:relative;max-width:42rem;border:1px solid color-mix(in oklab,var(--bronze) 68%,transparent);border-radius:1rem 2.2rem 1rem 2.2rem;background:linear-gradient(135deg,#17120f,#0c0a09 55%,#19130f);box-shadow:inset 0 0 0 3px #100c0a,inset 0 0 0 4px color-mix(in oklab,var(--bronze) 22%,transparent)}
+.ornate-bottom-nav{border-top:1px solid color-mix(in oklab,var(--bronze) 65%,transparent);background:linear-gradient(180deg,#17120f 0%,#0c0a09 100%);box-shadow:0 -8px 26px #0008}
+.bottom-nav-link{display:flex;min-width:0;flex-direction:column;align-items:center;gap:.15rem;padding:.45rem .1rem .35rem;color:#a58c72;font-size:.68rem;transition:color 180ms ease}
+.bottom-nav-icon{display:grid;width:2.65rem;height:2.15rem;place-items:center;color:#b79a78}
+.bottom-nav-link.is-active{color:#f0d2a7;text-shadow:0 0 12px #c79b694d}
+.bottom-nav-link.is-active .bottom-nav-icon{color:#f0c995;filter:drop-shadow(0 0 7px #c99b654d)}
+@media(min-width:640px){.module-arch-card{min-height:164px}.module-arch-title{font-size:.88rem}}
