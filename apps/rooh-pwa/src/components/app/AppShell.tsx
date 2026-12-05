@@ -58,7 +58,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               <li key={m.to}>
                 <Link
                   to={m.to}
-                  style={active ? { color: m.accent } : undefined}
+                  style={active ? { color: m.accent === "#292727" ? "#E9E4D9" : m.accent } : undefined}
                   className={`flex flex-col items-center gap-1 py-2.5 text-[0.7rem] transition-colors ${active ? "" : "text-muted-foreground"}`}
                 >
                   <Icon className="size-5" strokeWidth={1.6} />
