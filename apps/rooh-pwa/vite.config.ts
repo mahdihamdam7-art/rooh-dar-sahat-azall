@@ -30,7 +30,7 @@ export default defineConfig({
         devOptions: { enabled: false },
         workbox: {
           navigateFallback: null,
-          globPatterns: ["**/*.{js,css,svg,png,woff2,webmanifest}"],
+          globPatterns: ["**/*.{js,css,svg,png,jpg,jpeg,webp,woff2,webmanifest}"],
           maximumFileSizeToCacheInBytes: 5_000_000,
           runtimeCaching: [
             {
