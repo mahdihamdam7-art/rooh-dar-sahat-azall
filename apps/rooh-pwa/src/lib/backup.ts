@@ -1,10 +1,22 @@
 // Versioned JSON backup format with safe validation, plus legacy hezrat-workspace-v1 import.
 import { z } from "zod";
-import { EPISTEMIC_LABELS, NEEDS_VERIFICATION, RECORD_KINDS, SCHEMA_VERSION, makeRecord, type Rec } from "./schema";
+import {
+  EPISTEMIC_LABELS,
+  NEEDS_VERIFICATION,
+  RECORD_KINDS,
+  SCHEMA_VERSION,
+  makeRecord,
+  type Rec,
+} from "./schema";
 
 export const BACKUP_FORMAT = "heyrat-rooh-backup";
 
-export interface MediaExport { key: string; name: string; type: string; dataUrl: string }
+export interface MediaExport {
+  key: string;
+  name: string;
+  type: string;
+  dataUrl: string;
+}
 export interface Backup {
   format: typeof BACKUP_FORMAT;
   schemaVersion: number;
@@ -40,7 +52,13 @@ const backupSchema = z.object({
 });
 
 export function buildBackup(records: Rec[], media: MediaExport[], now = new Date()): Backup {
-  return { format: BACKUP_FORMAT, schemaVersion: SCHEMA_VERSION, exportedAt: now.toISOString(), records, media };
+  return {
+    format: BACKUP_FORMAT,
+    schemaVersion: SCHEMA_VERSION,
+    exportedAt: now.toISOString(),
+    records,
+    media,
+  };
 }
 
 /** Upgrades a record from an older schema version. v1 is current. */
@@ -48,7 +66,12 @@ export function migrateRecord(raw: unknown, _fromVersion: number): unknown {
   return raw;
 }
 
-export interface ParseResult { records: Rec[]; media: MediaExport[]; skipped: number; legacy: boolean }
+export interface ParseResult {
+  records: Rec[];
+  media: MediaExport[];
+  skipped: number;
+  legacy: boolean;
+}
 
 export function parseBackup(input: unknown): ParseResult {
   const legacy = parseLegacy(input);
@@ -89,21 +112,27 @@ function parseLegacy(input: unknown): ParseResult | null {
   for (const [section, value] of Object.entries(root)) {
     if (!Array.isArray(value)) continue;
     for (const item of value) {
-      if (!item || typeof item !== "object") { skipped++; continue; }
+      if (!item || typeof item !== "object") {
+        skipped++;
+        continue;
+      }
       const it = item as Record<string, unknown>;
       const pick = (...keys: string[]) => {
-        for (const k of keys) if (typeof it[k] === "string") return (it[k] as string).slice(0, 100_000);
+        for (const k of keys)
+          if (typeof it[k] === "string") return (it[k] as string).slice(0, 100_000);
         return "";
       };
       const title = pick("title", "name", "subject") || `مورد واردشده از ${section}`;
       const body = pick("content", "text", "body", "note", "description");
-      records.push(makeRecord("journal", {
-        title: title.slice(0, 2000),
-        body,
-        tags: ["واردشده", section.slice(0, 100)],
-        labels: [NEEDS_VERIFICATION],
-        data: { type: "یادداشت آزاد" },
-      }));
+      records.push(
+        makeRecord("journal", {
+          title: title.slice(0, 2000),
+          body,
+          tags: ["واردشده", section.slice(0, 100)],
+          labels: [NEEDS_VERIFICATION],
+          data: { type: "یادداشت آزاد" },
+        }),
+      );
     }
   }
   return { records, media: [], skipped, legacy: true };

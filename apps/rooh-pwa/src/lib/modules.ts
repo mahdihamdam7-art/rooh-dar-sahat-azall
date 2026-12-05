@@ -1,11 +1,33 @@
 // Navigation registry for every module. Labels have fa/en for structural English support.
 import {
-  BookOpen, Brain, CalendarDays, FlaskConical, GraduationCap, HelpCircle, Home, Languages, Library,
-  MessagesSquare, Network, NotebookPen, Palette, Archive, Search, Settings, Stethoscope, Microscope, LayoutGrid,
+  BookOpen,
+  Brain,
+  CalendarDays,
+  FlaskConical,
+  GraduationCap,
+  HelpCircle,
+  Home,
+  Languages,
+  Library,
+  MessagesSquare,
+  Network,
+  NotebookPen,
+  Palette,
+  Archive,
+  Search,
+  Settings,
+  Stethoscope,
+  Microscope,
+  LayoutGrid,
   type LucideIcon,
 } from "lucide-react";
 
-export interface ModuleLink { to: string; fa: string; en: string; icon: LucideIcon }
+export interface ModuleLink {
+  to: string;
+  fa: string;
+  en: string;
+  icon: LucideIcon;
+}
 
 export const MODULES: ModuleLink[] = [
   { to: "/", fa: "داشبورد", en: "Dashboard", icon: Home },
@@ -28,7 +50,10 @@ export const MODULES: ModuleLink[] = [
 ];
 
 export const BOTTOM_NAV: ModuleLink[] = [
-  MODULES[0]!, MODULES[1]!, MODULES[2]!, MODULES[6]!,
+  MODULES[0]!,
+  MODULES[1]!,
+  MODULES[2]!,
+  MODULES[6]!,
   { to: "/more", fa: "همه", en: "All", icon: LayoutGrid },
 ];
 export { FlaskConical };

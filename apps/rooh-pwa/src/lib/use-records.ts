@@ -11,10 +11,15 @@ export function useRecords(kind?: RecordKind): { list: Rec[] | null; error: stri
     const load = () =>
       getAll(kind)
         .then((r) => alive && setList(r))
-        .catch((e: unknown) => alive && setError(e instanceof Error ? e.message : "خطای ذخیره‌سازی"));
+        .catch(
+          (e: unknown) => alive && setError(e instanceof Error ? e.message : "خطای ذخیره‌سازی"),
+        );
     void load();
     changes.addEventListener("change", load);
-    return () => { alive = false; changes.removeEventListener("change", load); };
+    return () => {
+      alive = false;
+      changes.removeEventListener("change", load);
+    };
   }, [kind]);
   return { list, error };
 }

@@ -31,8 +31,18 @@ export function review(s: SrsState, grade: Grade, now: Date = new Date()): SrsSt
   let interval: number;
   if (reps === 1) interval = grade === 3 ? 3 : 1;
   else if (reps === 2) interval = grade === 1 ? 3 : 6;
-  else interval = Math.max(s.interval + 1, Math.round(s.interval * ease * (grade === 1 ? 0.8 : grade === 3 ? 1.3 : 1)));
-  return { ease, interval, reps, lapses: s.lapses, due: new Date(now.getTime() + interval * DAY).toISOString() };
+  else
+    interval = Math.max(
+      s.interval + 1,
+      Math.round(s.interval * ease * (grade === 1 ? 0.8 : grade === 3 ? 1.3 : 1)),
+    );
+  return {
+    ease,
+    interval,
+    reps,
+    lapses: s.lapses,
+    due: new Date(now.getTime() + interval * DAY).toISOString(),
+  };
 }
 
 export function isDue(s: SrsState, now: Date = new Date()): boolean {

@@ -19,16 +19,26 @@ function refused(): boolean {
 
 async function unregisterOwn() {
   const regs = await navigator.serviceWorker.getRegistrations();
-  await Promise.all(regs.filter((r) => r.active?.scriptURL.endsWith(SW_URL)).map((r) => r.unregister()));
+  await Promise.all(
+    regs.filter((r) => r.active?.scriptURL.endsWith(SW_URL)).map((r) => r.unregister()),
+  );
 }
 
 export function registerServiceWorker() {
   if (typeof window === "undefined" || !("serviceWorker" in navigator)) return;
-  if (refused()) { void unregisterOwn().catch(() => undefined); return; }
-  void navigator.serviceWorker.register(SW_URL).then(async (registration) => {
-    try {
-      const cache = await caches.open(`workbox-runtime-${registration.scope}`);
-      if (!(await cache.match(location.pathname))) await cache.add(location.pathname);
-    } catch { /* ignore */ }
-  }).catch(() => undefined);
+  if (refused()) {
+    void unregisterOwn().catch(() => undefined);
+    return;
+  }
+  void navigator.serviceWorker
+    .register(SW_URL)
+    .then(async (registration) => {
+      try {
+        const cache = await caches.open(`workbox-runtime-${registration.scope}`);
+        if (!(await cache.match(location.pathname))) await cache.add(location.pathname);
+      } catch {
+        /* ignore */
+      }
+    })
+    .catch(() => undefined);
 }

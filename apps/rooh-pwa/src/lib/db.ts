@@ -6,11 +6,18 @@ export const DB_VERSION = 1;
 const RECORDS = "records";
 const MEDIA = "media";
 
-export interface MediaItem { key: string; blob: Blob; name: string; type: string }
+export interface MediaItem {
+  key: string;
+  blob: Blob;
+  name: string;
+  type: string;
+}
 
 let dbPromise: Promise<IDBDatabase> | null = null;
 export const changes = new EventTarget();
-function notify() { changes.dispatchEvent(new Event("change")); }
+function notify() {
+  changes.dispatchEvent(new Event("change"));
+}
 
 export function openDB(): Promise<IDBDatabase> {
   if (dbPromise) return dbPromise;
@@ -25,13 +32,19 @@ export function openDB(): Promise<IDBDatabase> {
       if (!db.objectStoreNames.contains(MEDIA)) db.createObjectStore(MEDIA, { keyPath: "key" });
     };
     req.onsuccess = () => resolve(req.result);
-    req.onerror = () => { dbPromise = null; reject(req.error ?? new Error("IndexedDB در دسترس نیست")); };
+    req.onerror = () => {
+      dbPromise = null;
+      reject(req.error ?? new Error("IndexedDB در دسترس نیست"));
+    };
   });
   return dbPromise;
 }
 
 function wrap<T>(req: IDBRequest<T>): Promise<T> {
-  return new Promise((res, rej) => { req.onsuccess = () => res(req.result); req.onerror = () => rej(req.error); });
+  return new Promise((res, rej) => {
+    req.onsuccess = () => res(req.result);
+    req.onerror = () => rej(req.error);
+  });
 }
 async function store(name: string, mode: IDBTransactionMode) {
   const db = await openDB();
@@ -58,7 +71,10 @@ export async function putMany(list: Rec[]): Promise<void> {
   const db = await openDB();
   const tx = db.transaction(RECORDS, "readwrite");
   for (const r of list) tx.objectStore(RECORDS).put(r);
-  await new Promise<void>((res, rej) => { tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error); });
+  await new Promise<void>((res, rej) => {
+    tx.oncomplete = () => res();
+    tx.onerror = () => rej(tx.error);
+  });
   notify();
 }
 export async function deleteRecord(id: string): Promise<void> {
@@ -71,7 +87,10 @@ export async function clearAll(): Promise<void> {
   const tx = db.transaction([RECORDS, MEDIA], "readwrite");
   tx.objectStore(RECORDS).clear();
   tx.objectStore(MEDIA).clear();
-  await new Promise<void>((res, rej) => { tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error); });
+  await new Promise<void>((res, rej) => {
+    tx.oncomplete = () => res();
+    tx.onerror = () => rej(tx.error);
+  });
   notify();
 }
 

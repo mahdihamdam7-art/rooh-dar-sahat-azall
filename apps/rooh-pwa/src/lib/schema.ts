@@ -18,8 +18,25 @@ export type EpistemicLabel = (typeof EPISTEMIC_LABELS)[number];
 export const NEEDS_VERIFICATION: EpistemicLabel = "نیازمند راستی‌آزمایی";
 
 export const RECORD_KINDS = [
-  "semester", "course", "assignment", "source", "study", "flashcard", "entry", "reference",
-  "project", "journal", "chat", "case", "attempt", "node", "link", "vocab", "langlog", "task", "color",
+  "semester",
+  "course",
+  "assignment",
+  "source",
+  "study",
+  "flashcard",
+  "entry",
+  "reference",
+  "project",
+  "journal",
+  "chat",
+  "case",
+  "attempt",
+  "node",
+  "link",
+  "vocab",
+  "langlog",
+  "task",
+  "color",
 ] as const;
 export type RecordKind = (typeof RECORD_KINDS)[number];
 
@@ -84,7 +101,13 @@ export function matchesQuery(r: Rec, q: string): boolean {
   const n = normalizeText(q);
   if (!n) return true;
   const hay = normalizeText(
-    [r.title, r.body, r.tags.join(" "), r.labels.join(" "), ...Object.values(r.data).map((v) => String(v ?? ""))].join(" "),
+    [
+      r.title,
+      r.body,
+      r.tags.join(" "),
+      r.labels.join(" "),
+      ...Object.values(r.data).map((v) => String(v ?? "")),
+    ].join(" "),
   );
   return n.split(/\s+/).every((w) => hay.includes(w));
 }

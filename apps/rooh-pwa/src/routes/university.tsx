@@ -14,18 +14,42 @@ type Tab = "courses" | "assignments" | "semesters";
 
 function University() {
   const [tab, setTab] = useState<Tab>("courses");
-  const semesters = (useRecords("semester").list ?? []).filter((s) => !s.archived).map((s) => s.title);
+  const semesters = (useRecords("semester").list ?? [])
+    .filter((s) => !s.archived)
+    .map((s) => s.title);
   const courses = (useRecords("course").list ?? []).filter((s) => !s.archived).map((s) => s.title);
   return (
     <div>
-      <SimpleTabs value={tab} onChange={setTab} tabs={[{ id: "courses", label: "درس‌ها" }, { id: "assignments", label: "تکالیف و آزمون" }, { id: "semesters", label: "نیم‌سال‌ها" }]} />
+      <SimpleTabs
+        value={tab}
+        onChange={setTab}
+        tabs={[
+          { id: "courses", label: "درس‌ها" },
+          { id: "assignments", label: "تکالیف و آزمون" },
+          { id: "semesters", label: "نیم‌سال‌ها" },
+        ]}
+      />
       {tab === "semesters" && (
-        <RecordModule kind="semester" titleLabel="نام نیم‌سال (مثلاً پاییز ۱۴۰۵)" showLabels={false} addText="نیم‌سال"
-          fields={[{ key: "start", label: "شروع", type: "date" }, { key: "end", label: "پایان", type: "date" }, { key: "status", label: "وضعیت", type: "select", options: ["جاری", "آینده", "گذشته"] }]}
-          emptyText="نیم‌سالی ثبت نشده. اول یک نیم‌سال بسازید تا درس‌ها را به آن نسبت دهید." />
+        <RecordModule
+          kind="semester"
+          titleLabel="نام نیم‌سال (مثلاً پاییز ۱۴۰۵)"
+          showLabels={false}
+          addText="نیم‌سال"
+          fields={[
+            { key: "start", label: "شروع", type: "date" },
+            { key: "end", label: "پایان", type: "date" },
+            { key: "status", label: "وضعیت", type: "select", options: ["جاری", "آینده", "گذشته"] },
+          ]}
+          emptyText="نیم‌سالی ثبت نشده. اول یک نیم‌سال بسازید تا درس‌ها را به آن نسبت دهید."
+        />
       )}
       {tab === "courses" && (
-        <RecordModule kind="course" titleLabel="نام درس" showLabels={false} addText="درس" filterKey="semester"
+        <RecordModule
+          kind="course"
+          titleLabel="نام درس"
+          showLabels={false}
+          addText="درس"
+          filterKey="semester"
           fields={[
             { key: "semester", label: "نیم‌سال", type: "select", options: semesters },
             { key: "instructor", label: "استاد" },
@@ -37,17 +61,34 @@ function University() {
             { key: "room", label: "محل کلاس" },
             { key: "exam", label: "تاریخ آزمون پایانی", type: "date" },
           ]}
-          emptyText="درسی ثبت نشده." />
+          emptyText="درسی ثبت نشده."
+        />
       )}
       {tab === "assignments" && (
-        <RecordModule kind="assignment" titleLabel="عنوان" showLabels={false} addText="تکلیف/آزمون" filterKey="course"
+        <RecordModule
+          kind="assignment"
+          titleLabel="عنوان"
+          showLabels={false}
+          addText="تکلیف/آزمون"
+          filterKey="course"
           fields={[
             { key: "course", label: "درس", type: "select", options: courses },
-            { key: "type", label: "نوع", type: "select", options: ["تکلیف", "آزمون", "ارائه", "پروژه"] },
+            {
+              key: "type",
+              label: "نوع",
+              type: "select",
+              options: ["تکلیف", "آزمون", "ارائه", "پروژه"],
+            },
             { key: "due", label: "موعد", type: "date" },
-            { key: "status", label: "وضعیت", type: "select", options: ["انجام‌نشده", "در حال انجام", "تحویل‌شده"] },
+            {
+              key: "status",
+              label: "وضعیت",
+              type: "select",
+              options: ["انجام‌نشده", "در حال انجام", "تحویل‌شده"],
+            },
           ]}
-          emptyText="تکلیف یا آزمونی ثبت نشده." />
+          emptyText="تکلیف یا آزمونی ثبت نشده."
+        />
       )}
     </div>
   );
