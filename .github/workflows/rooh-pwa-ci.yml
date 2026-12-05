@@ -7,6 +7,7 @@ on:
   push:
     branches:
       - 'integration/lovable-local-first-2026-12-05'
+      - 'completion/**'
     paths:
       - 'apps/rooh-pwa/**'
       - '.github/workflows/rooh-pwa-ci.yml'
