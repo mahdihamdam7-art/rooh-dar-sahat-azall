@@ -25,18 +25,38 @@ export const DEFAULT_SETTINGS: Settings = {
 const KEY = "heyrat-rooh-settings-v1";
 const bus = new EventTarget();
 
+export function normalizeSettings(raw: unknown): Settings {
+  const value =
+    raw && typeof raw === "object" ? (raw as Partial<Settings>) : ({} as Partial<Settings>);
+  const validFrame = value.frame === "rect" || value.frame === "none" ? value.frame : "arch";
+  return {
+    lang: value.lang === "en" ? "en" : "fa",
+    fontScale:
+      typeof value.fontScale === "number" && Number.isFinite(value.fontScale)
+        ? Math.min(1.25, Math.max(0.9, value.fontScale))
+        : DEFAULT_SETTINGS.fontScale,
+    bodyFont: value.bodyFont === "system" ? "system" : "vazirmatn",
+    density: value.density === "compact" ? "compact" : "comfortable",
+    reduceMotion: value.reduceMotion === true,
+    frame: validFrame,
+    accent:
+      typeof value.accent === "string" && Object.prototype.hasOwnProperty.call(ACCENTS, value.accent)
+        ? value.accent
+        : DEFAULT_SETTINGS.accent,
+    aiConsent: value.aiConsent === true,
+  };
+}
+
 export function loadSettings(): Settings {
   try {
     const raw = localStorage.getItem(KEY);
-    return raw
-      ? { ...DEFAULT_SETTINGS, ...(JSON.parse(raw) as Partial<Settings>) }
-      : DEFAULT_SETTINGS;
+    return raw ? normalizeSettings(JSON.parse(raw)) : DEFAULT_SETTINGS;
   } catch {
     return DEFAULT_SETTINGS;
   }
 }
 export function saveSettings(s: Settings) {
-  localStorage.setItem(KEY, JSON.stringify(s));
+  localStorage.setItem(KEY, JSON.stringify(normalizeSettings(s)));
   bus.dispatchEvent(new Event("change"));
 }
 export function useSettings(): [Settings, (patch: Partial<Settings>) => void] {
