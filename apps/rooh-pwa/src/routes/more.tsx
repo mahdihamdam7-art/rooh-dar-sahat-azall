@@ -14,8 +14,18 @@ function More() {
         const Icon = m.icon;
         return (
           <li key={m.to}>
-            <Link to={m.to} className="card flex items-center gap-3 p-4">
-              <Icon className="size-5 shrink-0 text-primary" strokeWidth={1.4} />
+            <Link
+              to={m.to}
+              className="card flex items-center gap-3 p-4"
+              style={{ borderColor: m.accent === "#292727" ? "#777777" : m.accent + "66" }}
+            >
+              <span className="shrink-0 rounded-full p-2" style={{ backgroundColor: m.accent + "20" }}>
+                <Icon
+                  className="size-5"
+                  strokeWidth={1.65}
+                  style={{ color: m.accent === "#292727" ? "#E9E4D9" : m.accent }}
+                />
+              </span>
               <span className="min-w-0 truncate text-sm">{m.fa}</span>
             </Link>
           </li>
