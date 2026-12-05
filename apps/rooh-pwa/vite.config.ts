@@ -10,8 +10,15 @@ import { VitePWA } from "vite-plugin-pwa";
 export default defineConfig({
   tanstackStart: {
     server: { entry: "server" },
+    prerender: {
+      enabled: true,
+      autoStaticPathsDiscovery: true,
+      crawlLinks: true,
+      failOnError: true,
+    },
   },
   vite: {
+    base: "/rooh-dar-sahat-azall/",
     plugins: [
       VitePWA({
         strategies: "generateSW",
