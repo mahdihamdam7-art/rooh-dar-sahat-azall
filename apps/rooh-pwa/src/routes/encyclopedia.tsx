@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { RecordModule } from "@/components/app/RecordModule";
+import { ModuleArtwork } from "@/components/app/ModuleArtwork";
 import { pageHead } from "@/lib/head";
 
 export const Route = createFileRoute("/encyclopedia")({
