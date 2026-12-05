@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { RecordModule } from "@/components/app/RecordModule";
+import { ModuleArtwork } from "@/components/app/ModuleArtwork";
 import { Section, Empty } from "@/components/app/ui";
 import { getSrs, withSrs } from "@/lib/flashcards";
 import { getMedia, putMedia, putRecord } from "@/lib/db";
@@ -135,6 +136,7 @@ function Classroom() {
 
   return (
     <div className="space-y-6">
+      <ModuleArtwork name="piano" caption="کلاس هوشمند · مکث، تمرکز و یادگیری" />
       <Section title="منابع درسی">
         <div className="card space-y-3 p-4">
           <p className="text-sm text-muted-foreground">
