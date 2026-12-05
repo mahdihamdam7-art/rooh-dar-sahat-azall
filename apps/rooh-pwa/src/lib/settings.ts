@@ -1,5 +1,6 @@
 // Light UI preferences in localStorage (personal data stays in IndexedDB).
 import { useEffect, useState } from "react";
+import { SYMBOL_COLORS } from "./symbol-colors";
 
 export interface Settings {
   lang: "fa" | "en";
@@ -51,16 +52,5 @@ export function useSettings(): [Settings, (patch: Partial<Settings>) => void] {
 
 export const ACCENTS: Record<string, string> = {
   gold: "oklch(0.76 0.085 80)",
-  red: "oklch(0.6 0.13 28)",
-  blue: "oklch(0.62 0.09 250)",
-  black: "oklch(0.55 0.01 80)",
-  white: "oklch(0.93 0.015 85)",
-  purple: "oklch(0.6 0.1 305)",
-  yellow: "oklch(0.82 0.11 95)",
-  green: "oklch(0.64 0.09 150)",
-  orange: "oklch(0.7 0.12 55)",
-  pink: "oklch(0.74 0.08 355)",
-  gray: "oklch(0.68 0.01 80)",
-  brown: "oklch(0.58 0.07 55)",
-  turquoise: "oklch(0.7 0.08 195)",
+  ...Object.fromEntries(SYMBOL_COLORS.map((color) => [color.key, color.accent])),
 };
