@@ -92,13 +92,17 @@ function Classroom() {
       pdfjs.GlobalWorkerOptions.workerSrc = worker.default;
       const pdf = await pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()) })
         .promise;
-      if (pdf.numPages > 500) throw new Error("این فایل بیش از ۵۰۰ صفحه دارد.");
       const pages: string[] = [];
-      for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber += 1) {
-        const page = await pdf.getPage(pageNumber);
-        const content = await page.getTextContent();
-        const text = content.items.map((item) => ("str" in item ? item.str : "")).join(" ");
-        pages.push("[صفحهٔ " + pageNumber + "]\n" + text);
+      try {
+        if (pdf.numPages > 500) throw new Error("این فایل بیش از ۵۰۰ صفحه دارد.");
+        for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber += 1) {
+          const page = await pdf.getPage(pageNumber);
+          const content = await page.getTextContent();
+          const text = content.items.map((item) => ("str" in item ? item.str : "")).join(" ");
+          pages.push("[صفحهٔ " + pageNumber + "]\n" + text);
+        }
+      } finally {
+        await pdf.destroy();
       }
       const record = makeRecord("source", {
         title: file.name,
