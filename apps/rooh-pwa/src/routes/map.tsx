@@ -58,7 +58,8 @@ function KnowledgeMap() {
         color: SYMBOL_COLORS[index % SYMBOL_COLORS.length]?.hex ?? "#B99A63",
       };
     });
-    const byTitle = new Map(points.map((point) => [point.title, point]));
+    const byTitle = new Map<string, GraphPoint>();
+    for (const point of points) byTitle.set(point.title, point);
     const edges: GraphEdge[] = activeLinks.flatMap((link) => {
       const from = byTitle.get(str(link, "from"));
       const to = byTitle.get(str(link, "to"));
