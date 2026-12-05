@@ -36,13 +36,13 @@ jobs:
         working-directory: apps/rooh-pwa
         run: bun run build
       - name: Verify static output
-        run: test -s apps/rooh-pwa/dist/client/index.html
+        run: test -s apps/rooh-pwa/.output/public/index.html
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: apps/rooh-pwa/dist/client
+          path: apps/rooh-pwa/.output/public
   deploy:
     environment:
       name: github-pages
