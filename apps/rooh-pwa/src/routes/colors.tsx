@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { RecordModule } from "@/components/app/RecordModule";
 import { Section } from "@/components/app/ui";
+import { SYMBOL_COLORS } from "@/lib/symbol-colors";
 
 export const Route = createFileRoute("/colors")({
   head: () => ({
@@ -11,8 +12,6 @@ export const Route = createFileRoute("/colors")({
   }),
   component: Colors,
 });
-
-import { SYMBOL_COLORS } from "@/lib/symbol-colors";
 
 function Colors() {
   return (
