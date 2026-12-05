@@ -4,7 +4,7 @@ import { deleteMedia, getMedia, putMedia } from "@/lib/db";
 import { useSettings } from "@/lib/settings";
 
 export const WELCOME_ART_KEY = "welcome-art";
-const DEFAULT_ART = "/samaa-heavenly-dance.jpg";
+const DEFAULT_ART = `${import.meta.env.BASE_URL}samaa-heavenly-dance.jpg`;
 
 /** Ornate frame for the dervish/samāʿ artwork. Empty until the user uploads their own image (kept in IndexedDB). */
 export function ArtFrame() {
