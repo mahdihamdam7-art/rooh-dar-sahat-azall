@@ -1,6 +1,4 @@
-import type { CSSProperties } from "react";
-
-const ART: Record<string, { src: string; alt: string; position?: string }> = {
+const ART: Record<string, { src: string; alt: string }> = {
   cosmic: { src: `${import.meta.env.BASE_URL}cosmic-seeker.jpg`, alt: "جوینده‌ای در گسترهٔ کیهانی" },
   solitude: { src: `${import.meta.env.BASE_URL}veiled-solitude.jpg`, alt: "خلوت و تنهایی" },
   shadows: { src: `${import.meta.env.BASE_URL}meeting-of-shadows.jpg`, alt: "دیدار دو سایه" },
@@ -15,10 +13,11 @@ const ART: Record<string, { src: string; alt: string; position?: string }> = {
 export function ModuleArtwork({ name, caption }: { name: keyof typeof ART; caption?: string }) {
   const art = ART[name];
   return (
-    <figure className="relative mb-6 overflow-hidden rounded-xl border border-primary/25 bg-card shadow-[var(--frame-glow)]">
-      <img src={art.src} alt={art.alt} loading="lazy" decoding="async" className="h-40 w-full object-cover sm:h-52" style={{ objectPosition: art.position ?? "center" } as CSSProperties} />
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent" />
-      {caption && <figcaption className="absolute inset-x-0 bottom-0 px-4 pb-3 font-display text-sm text-parchment">{caption}</figcaption>}
+    <figure className="relative mb-6 overflow-hidden rounded-xl border border-primary/40 bg-[#100d0b] shadow-[var(--frame-glow)]">
+      <div className="flex min-h-40 items-center justify-center px-2 py-2 sm:min-h-52">
+        <img src={art.src} alt={art.alt} loading="lazy" decoding="async" className="block h-auto max-h-64 w-full object-contain" />
+      </div>
+      {caption && <figcaption className="border-t border-primary/25 bg-black/50 px-4 py-2.5 text-center font-display text-sm text-parchment">{caption}</figcaption>}
     </figure>
   );
 }
