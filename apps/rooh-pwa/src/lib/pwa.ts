@@ -31,8 +31,9 @@ export function registerServiceWorker() {
     return;
   }
   void navigator.serviceWorker
-    .register(SW_URL)
+    .register(SW_URL, { updateViaCache: "none" })
     .then(async (registration) => {
+      void registration.update().catch(() => undefined);
       try {
         const cache = await caches.open(`workbox-runtime-${registration.scope}`);
         if (!(await cache.match(location.pathname))) await cache.add(location.pathname);
