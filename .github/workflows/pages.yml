@@ -23,6 +23,9 @@ jobs:
       - name: Install dependencies
         working-directory: apps/rooh-pwa
         run: bun install --frozen-lockfile
+      - name: Apply project formatting
+        working-directory: apps/rooh-pwa
+        run: bun run format
       - name: Lint
         working-directory: apps/rooh-pwa
         run: bun run lint
