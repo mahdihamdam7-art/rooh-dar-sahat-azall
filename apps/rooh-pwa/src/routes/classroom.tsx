@@ -9,7 +9,12 @@ import { isDue, review, type Grade } from "@/lib/srs";
 import { useRecords } from "@/lib/use-records";
 
 export const Route = createFileRoute("/classroom")({
-  head: () => ({ meta: [{ title: "کلاس هوشمند | حیرتِ روح در ساحتِ ازل" }, { name: "description", content: "خواندن PDF، یادداشت و مرور فعال." }] }),
+  head: () => ({
+    meta: [
+      { title: "کلاس هوشمند | حیرتِ روح در ساحتِ ازل" },
+      { name: "description", content: "خواندن PDF، یادداشت و مرور فعال." },
+    ],
+  }),
   component: Classroom,
 });
 
@@ -37,7 +42,8 @@ function Classroom() {
       const pdfjs = await import("pdfjs-dist");
       const worker = await import("pdfjs-dist/build/pdf.worker.min.mjs?url");
       pdfjs.GlobalWorkerOptions.workerSrc = worker.default;
-      const pdf = await pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
+      const pdf = await pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()) })
+        .promise;
       if (pdf.numPages > 500) throw new Error("این فایل بیش از ۵۰۰ صفحه دارد.");
       const pages: string[] = [];
       for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber += 1) {
@@ -52,11 +58,18 @@ function Classroom() {
         tags: ["PDF"],
         data: { fileName: file.name, pageCount: pdf.numPages, mediaKey: file.name },
       });
-      await putMedia({ key: record.id, blob: file, name: file.name, type: file.type || "application/pdf" });
+      await putMedia({
+        key: record.id,
+        blob: file,
+        name: file.name,
+        type: file.type || "application/pdf",
+      });
       await putRecord({ ...record, data: { ...record.data, mediaKey: record.id } });
       setMessage("فایل ثبت شد؛ " + pdf.numPages.toLocaleString("fa-IR") + " صفحه استخراج شد.");
     } catch (error) {
-      setMessage(error instanceof Error ? "استخراج انجام نشد: " + error.message : "استخراج PDF ناموفق بود.");
+      setMessage(
+        error instanceof Error ? "استخراج انجام نشد: " + error.message : "استخراج PDF ناموفق بود.",
+      );
     } finally {
       setBusy(false);
     }
@@ -72,26 +85,49 @@ function Classroom() {
     <div className="space-y-6">
       <Section title="منابع درسی">
         <div className="card space-y-3 p-4">
-          <p className="text-sm text-muted-foreground">PDF را از فایل‌های دستگاه انتخاب کن. متن استخراج‌شده با نشانگر صفحه در فضای محلی همین مرورگر ذخیره می‌شود.</p>
+          <p className="text-sm text-muted-foreground">
+            PDF را از فایل‌های دستگاه انتخاب کن. متن استخراج‌شده با نشانگر صفحه در فضای محلی همین
+            مرورگر ذخیره می‌شود.
+          </p>
           <label className="btn-primary inline-flex cursor-pointer items-center justify-center">
             {busy ? "در حال پردازش…" : "افزودن فایل PDF"}
-            <input className="sr-only" type="file" accept="application/pdf,.pdf" disabled={busy} onChange={(event) => {
-              const file = event.currentTarget.files?.[0];
-              if (file) void importPdf(file);
-              event.currentTarget.value = "";
-            }} />
+            <input
+              className="sr-only"
+              type="file"
+              accept="application/pdf,.pdf"
+              disabled={busy}
+              onChange={(event) => {
+                const file = event.currentTarget.files?.[0];
+                if (file) void importPdf(file);
+                event.currentTarget.value = "";
+              }}
+            />
           </label>
-          {message && <p className="text-sm text-primary" role="status">{message}</p>}
-          <p className="text-xs text-muted-foreground">محدودیت فعلی: فایل حداکثر ۲۵ مگابایت و ۵۰۰ صفحه. فایل‌های اسکن‌شدهٔ تصویری بدون متن قابل استخراج، به OCR نیاز دارند.</p>
+          {message && (
+            <p className="text-sm text-primary" role="status">
+              {message}
+            </p>
+          )}
+          <p className="text-xs text-muted-foreground">
+            محدودیت فعلی: فایل حداکثر ۲۵ مگابایت و ۵۰۰ صفحه. فایل‌های اسکن‌شدهٔ تصویری بدون متن قابل
+            استخراج، به OCR نیاز دارند.
+          </p>
         </div>
         {sources?.length ? (
-          <ul className="mt-3 space-y-2">{sources.map((source) => (
-            <li className="card p-3" key={source.id}>
-              <p className="font-display">{source.title}</p>
-              <p className="mt-1 text-xs text-muted-foreground">{String(source.data.pageCount ?? "—")} صفحه · {source.body.length.toLocaleString("fa-IR")} نویسهٔ استخراج‌شده</p>
-            </li>
-          ))}</ul>
-        ) : <Empty>هنوز منبعی وارد نشده است.</Empty>}
+          <ul className="mt-3 space-y-2">
+            {sources.map((source) => (
+              <li className="card p-3" key={source.id}>
+                <p className="font-display">{source.title}</p>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  {String(source.data.pageCount ?? "—")} صفحه ·{" "}
+                  {source.body.length.toLocaleString("fa-IR")} نویسهٔ استخراج‌شده
+                </p>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <Empty>هنوز منبعی وارد نشده است.</Empty>
+        )}
       </Section>
 
       <Section title="مرور فاصله‌دار">
@@ -102,33 +138,69 @@ function Classroom() {
               <span>{dueCards.length.toLocaleString("fa-IR")} کارت</span>
             </div>
             <p className="font-display text-lg">{current.title}</p>
-            {answerVisible ? <p className="whitespace-pre-wrap leading-8">{current.body}</p> : (
-              <button className="btn-secondary" onClick={() => setAnswerVisible(true)}>نمایش پاسخ</button>
+            {answerVisible ? (
+              <p className="whitespace-pre-wrap leading-8">{current.body}</p>
+            ) : (
+              <button className="btn-secondary" onClick={() => setAnswerVisible(true)}>
+                نمایش پاسخ
+              </button>
             )}
             {answerVisible && (
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-                <button className="btn-secondary" onClick={() => void gradeCard(0)}>دوباره</button>
-                <button className="btn-secondary" onClick={() => void gradeCard(1)}>سخت</button>
-                <button className="btn-primary" onClick={() => void gradeCard(2)}>خوب</button>
-                <button className="btn-primary" onClick={() => void gradeCard(3)}>آسان</button>
+                <button className="btn-secondary" onClick={() => void gradeCard(0)}>
+                  دوباره
+                </button>
+                <button className="btn-secondary" onClick={() => void gradeCard(1)}>
+                  سخت
+                </button>
+                <button className="btn-primary" onClick={() => void gradeCard(2)}>
+                  خوب
+                </button>
+                <button className="btn-primary" onClick={() => void gradeCard(3)}>
+                  آسان
+                </button>
               </div>
             )}
           </div>
-        ) : <Empty>کارت موعددار نداریم. می‌توانی از بخش فلش‌کارت یک کارت تازه بسازی.</Empty>}
-        <RecordModule kind="flashcard" titleLabel="روی کارت / پرسش" bodyLabel="پشت کارت / پاسخ" addText="فلش‌کارت" fields={[
-          { key: "source", label: "منبع" },
-          { key: "page", label: "شمارهٔ صفحه", dir: "ltr" },
-        ]} emptyText="هنوز فلش‌کارتی ثبت نشده است." />
+        ) : (
+          <Empty>کارت موعددار نداریم. می‌توانی از بخش فلش‌کارت یک کارت تازه بسازی.</Empty>
+        )}
+        <RecordModule
+          kind="flashcard"
+          titleLabel="روی کارت / پرسش"
+          bodyLabel="پشت کارت / پاسخ"
+          addText="فلش‌کارت"
+          fields={[
+            { key: "source", label: "منبع" },
+            { key: "page", label: "شمارهٔ صفحه", dir: "ltr" },
+          ]}
+          emptyText="هنوز فلش‌کارتی ثبت نشده است."
+        />
       </Section>
 
       <Section title="یادداشت، خلاصه و واژگان">
-        <RecordModule kind="study" titleLabel="عنوان یادداشت" bodyLabel="خلاصه یا متن یادداشت" addText="یادداشت" fields={[
-          { key: "type", label: "نوع", type: "select", options: ["خلاصه", "واژگان", "پرسش", "آزمون", "یادداشت"] },
-          { key: "source", label: "منبع مرتبط" },
-          { key: "pages", label: "صفحه یا بازهٔ صفحه", dir: "ltr" },
-          { key: "review", label: "نیاز به بازبینی", type: "select", options: ["بله", "خیر"] },
-        ]} emptyText="هنوز یادداشتی ثبت نشده است." />
-        <p className="mt-3 text-xs text-muted-foreground">خلاصه‌سازی و تولید پرسش با هوش مصنوعی در این نسخه متصل نیست؛ یادداشت‌ها و فلش‌کارت‌ها را خودت ثبت می‌کنی. متن منبع بدون رضایت تو به سرویس بیرونی فرستاده نمی‌شود.</p>
+        <RecordModule
+          kind="study"
+          titleLabel="عنوان یادداشت"
+          bodyLabel="خلاصه یا متن یادداشت"
+          addText="یادداشت"
+          fields={[
+            {
+              key: "type",
+              label: "نوع",
+              type: "select",
+              options: ["خلاصه", "واژگان", "پرسش", "آزمون", "یادداشت"],
+            },
+            { key: "source", label: "منبع مرتبط" },
+            { key: "pages", label: "صفحه یا بازهٔ صفحه", dir: "ltr" },
+            { key: "review", label: "نیاز به بازبینی", type: "select", options: ["بله", "خیر"] },
+          ]}
+          emptyText="هنوز یادداشتی ثبت نشده است."
+        />
+        <p className="mt-3 text-xs text-muted-foreground">
+          خلاصه‌سازی و تولید پرسش با هوش مصنوعی در این نسخه متصل نیست؛ یادداشت‌ها و فلش‌کارت‌ها را
+          خودت ثبت می‌کنی. متن منبع بدون رضایت تو به سرویس بیرونی فرستاده نمی‌شود.
+        </p>
       </Section>
     </div>
   );
