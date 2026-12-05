@@ -1,0 +1,29 @@
+name: PWA verification
+on:
+  pull_request:
+    paths:
+      - 'apps/rooh-pwa/**'
+      - '.github/workflows/rooh-pwa-ci.yml'
+  push:
+    branches:
+      - 'integration/lovable-local-first-2026-12-05'
+    paths:
+      - 'apps/rooh-pwa/**'
+      - '.github/workflows/rooh-pwa-ci.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/rooh-pwa
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - run: bun install --frozen-lockfile
+      - run: bun run lint
+      - run: bun run test
+      - run: bun run build
