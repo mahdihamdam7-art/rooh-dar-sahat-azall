@@ -1,3 +1,7 @@
+> **تحویل طراحی تاریخی نسل قبلی.** لینک‌ها و frameهای این handoff را با فایل Figma نسل دسکتاپ اشتباه نگیرید. مرجع بصری جاری در [پروندهٔ مادر](PROJECT_MASTER_DOSSIER_FA.md) است؛ فایل دسکتاپ هنوز به طراحی لایه‌باز کامل تبدیل نشده است.
+
+---
+
 # Figma design handoff
 
 Editable Figma file: https://www.figma.com/design/0mqTY4kOw9lZm7Uwyc6Knu
